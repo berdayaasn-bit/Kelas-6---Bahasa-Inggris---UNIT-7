@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif Bahasa Inggris Kelas 6 - Unit 7</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600&display=swap');
+
+        :root {
+            --purple-dark: #6A1B9A;
+            --purple-main: #8E24AA;
+            --purple-light: #F3E5F5;
+            --purple-medium: #CE93D8;
+            --white: #FFFFFF;
+            --text-main: #333333;
+            --correct: #43A047;
+            --wrong: #E53935;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--purple-light);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 850px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(106, 27, 154, 0.15);
+            overflow: hidden;
+            border: 3px solid var(--purple-medium);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .progress-wrapper {
+            background: #e0e0e0;
+            height: 8px;
+            width: 100%;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--purple-medium);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-body {
+            padding: 30px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed var(--purple-light);
+            padding-bottom: 10px;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: var(--purple-dark);
+            font-size: 1.2rem;
+        }
+
+        .badge-type {
+            background: var(--purple-light);
+            color: var(--purple-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--purple-medium);
+        }
+
+        .literacy-box {
+            background-color: #FAFAFA;
+            border-left: 5px solid var(--purple-main);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 10px 10px 0;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #424242;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* Inputs */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1.05rem;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--purple-main);
+            background-color: var(--purple-light);
+        }
+
+        .option-btn.selected {
+            border-color: var(--purple-dark);
+            background-color: var(--purple-light);
+            font-weight: 600;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: 0.2s;
+        }
+
+        .checkbox-label:hover {
+            background-color: var(--purple-light);
+        }
+
+        .checkbox-label input {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--purple-main);
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--purple-main);
+            box-shadow: 0 0 0 3px var(--purple-light);
+        }
+
+        /* Buttons */
+        .btn-action {
+            background-color: var(--purple-main);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(142, 36, 170, 0.2);
+        }
+
+        .btn-action:hover {
+            background-color: var(--purple-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-next {
+            background-color: #3949AB;
+            display: none;
+        }
+
+        .btn-next:hover {
+            background-color: #283593;
+        }
+
+        /* Feedback */
+        .feedback-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        .feedback-box.correct {
+            background-color: #E8F5E9;
+            border: 2px solid #81C784;
+            color: var(--correct);
+        }
+
+        .feedback-box.wrong {
+            background-color: #FFEBEE;
+            border: 2px solid #E57373;
+            color: var(--wrong);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        /* Result */
+        .result-screen {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .score-display {
+            font-family: 'Nunito', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--purple-dark);
+            margin: 20px 0;
+            text-shadow: 2px 2px 0px var(--purple-light);
+        }
+
+        /* States */
+        .correct-highlight { background-color: #E8F5E9 !important; border-color: var(--correct) !important; }
+        .wrong-highlight { background-color: #FFEBEE !important; border-color: var(--wrong) !important; }
+        .option-btn:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: 0.8; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="header" id="header-area">
+        <h1>English Quiz - Unit 7</h1>
+        <p>I Will Go To Bromo (Future Activities)</p>
+    </div>
+
+    <div class="progress-wrapper" id="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <div class="question-header">
+            <div class="q-number" id="q-counter">Question 1 / 20</div>
+            <div class="badge-type" id="q-type">Multiple Choice</div>
+        </div>
+
+        <div id="literacy-container"></div>
+        <div class="question-text" id="question-text"></div>
+        <div id="input-area" class="options-grid"></div>
+
+        <div class="feedback-box" id="feedback-box">
+            <div class="feedback-title" id="fb-title"></div>
+            <div id="fb-text"></div>
+        </div>
+
+        <button class="btn-action" id="btn-check" onclick="checkAnswer()">CHECK ANSWER</button>
+        <button class="btn-action btn-next" id="btn-next" onclick="nextQuestion()">NEXT QUESTION ➔</button>
+    </div>
+
+    <div class="quiz-body result-screen" id="result-area">
+        <h2 style="color: var(--purple-dark); font-size: 2.5rem; margin-bottom: 0;">Excellent Work!</h2>
+        <p style="font-size: 1.2rem; color: #666;">You have completed the Future Activity quiz.</p>
+        <div class="score-display" id="final-score">0</div>
+        <h3 id="result-message" style="color: var(--purple-main); font-size: 1.5rem;"></h3>
+        <button class="btn-action" onclick="location.reload()">TRY AGAIN 🔄</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        // --- BASIC GRAMMAR & VOCAB (1-10) ---
+        {
+            type: "single", typeLabel: "Pilihan Ganda (1 Jawaban)",
+            q: "I ... go to Bromo next week.",
+            options: ["A. am", "B. will", "C. was", "D. do"],
+            correct: 1,
+            expl: "Untuk menyatakan kegiatan di masa depan (next week), kita menggunakan kata <strong>'will'</strong>."
+        },
+        {
+            type: "single", typeLabel: "Pilihan Ganda (1 Jawaban)",
+            q: "She will ... a new dress for the party tomorrow.",
+            options: ["A. buys", "B. buying", "C. buy", "D. bought"],
+            correct: 2,
+            expl: "Setelah kata 'will', kata kerja harus selalu dalam bentuk dasar (Verb 1) tanpa tambahan apapun. Jadi jawabannya adalah <strong>buy</strong>."
+        },
+        {
+            type: "single", typeLabel: "Pilihan Ganda (1 Jawaban)",
+            q: "... you play basketball next Sunday?",
+            options: ["A. Are", "B. Do", "C. Did", "D. Will"],
+            correct: 3,
+            expl: "Kalimat tanya untuk rencana di masa depan diawali dengan kata <strong>'Will'</strong>."
+        },
+        {
+            type: "single", typeLabel: "Pilihan Ganda (1 Jawaban)",
+            q: "My friends and I will ... in a hotel.",
+            options: ["A. stay", "B. stayed", "C. staying", "D. stays"],
+            correct: 0,
+            expl: "Sama seperti sebelumnya, setelah 'will' gunakan Verb 1. Jawabannya adalah <strong>stay</strong> (menginap)."
+        },
+        {
+            type: "single", typeLabel: "Pilihan Ganda (1 Jawaban)",
+            q: "They will not ... to the beach tomorrow.",
+            options: ["A. going", "B. went", "C. goes", "D. go"],
+            correct: 3,
+            expl: "Meskipun kalimat negatif (will not), kata kerja tetap dalam bentuk dasar (Verb 1), yaitu <strong>go</strong>."
+        },
+        {
+            type: "complex", typeLabel: "Pilihan Ganda Kompleks (>1 Jawaban)",
+            q: "Manakah kalimat yang menunjukkan kegiatan di masa depan (future activity)? (Centang 2 jawaban)",
+            options: [
+                "I will visit my grandmother.",
+                "She is cooking rice right now.",
+                "He played football yesterday.",
+                "We will go to the museum."
+            ],
+            correct: [0, 3],
+            expl: "Kalimat masa depan (future) ditandai dengan penggunaan kata <strong>'will'</strong>."
+        },
+        {
+            type: "complex", typeLabel: "Pilihan Ganda Kompleks (>1 Jawaban)",
+            q: "You will go to a snowy mountain. What will you bring? (Centang 2 jawaban)",
+            options: [
+                "A thick jacket.",
+                "A swimsuit.",
+                "A pair of gloves.",
+                "A surfboard."
+            ],
+            correct: [0, 2],
+            expl: "Ke gunung bersalju (snowy mountain) yang dingin, kita akan membawa jaket tebal (thick jacket) dan sarung tangan (gloves)."
+        },
+        {
+            type: "short", typeLabel: "Isian Singkat",
+            q: "Fill in the blank with the correct word!<br><br><i>'Aisyah _____ go to the library tomorrow.'</i>",
+            correct: ["will"],
+            expl: "Kata yang tepat untuk melengkapi rencana masa depan (tomorrow) adalah <strong>will</strong>."
+        },
+        {
+            type: "short", typeLabel: "Isian Singkat",
+            q: "Translate the word in the bracket to complete the sentence!<br><br><i>'Will they _____ (belajar) English next Monday?'</i>",
+            correct: ["study", "learn"],
+            expl: "Bahasa Inggris dari 'belajar' adalah <strong>study</strong> atau <strong>learn</strong>."
+        },
+        {
+            type: "matching", typeLabel: "Mencocokkan (Matching)",
+            q: "Pilihlah tempat yang tepat untuk rencana kegiatan berikut ini:<br><br><strong>'I will buy some food and drinks.'</strong>",
+            options: ["Library (Perpustakaan)", "Supermarket (Pasar Swalayan)", "Hospital (Rumah Sakit)", "Zoo (Kebun Binatang)"],
+            correct: 1,
+            expl: "Membeli makanan dan minuman (buy some food and drinks) dilakukan di <strong>Supermarket</strong>."
+        },
+
+        // --- LITERACY SECTION (11-20) ---
+        {
+            type: "single", typeLabel: "Literasi - Pilihan Ganda",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Next holiday, Joshua and his family will go to Mount Bromo. They will go there by car. Joshua will bring his thick jacket because it will be very cold there. His father will take a lot of pictures of the beautiful sunrise.",
+            q: "Where will Joshua go next holiday?",
+            options: [
+                "A. To the beach",
+                "B. To Mount Bromo",
+                "C. To the museum",
+                "D. To the zoo"
+            ],
+            correct: 1,
+            expl: "Di kalimat pertama disebutkan: <i>'...Joshua and his family will go to <strong>Mount Bromo</strong>.'</i>"
+        },
+        {
+            type: "single", typeLabel: "Literasi - Pilihan Ganda",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Next holiday, Joshua and his family will go to Mount Bromo. They will go there by car. Joshua will bring his thick jacket because it will be very cold there. His father will take a lot of pictures of the beautiful sunrise.",
+            q: "How will they go there?",
+            options: [
+                "A. By bus",
+                "B. By train",
+                "C. By car",
+                "D. By plane"
+            ],
+            correct: 2,
+            expl: "Di teks disebutkan: <i>'They will go there <strong>by car</strong>.'</i>"
+        },
+        {
+            type: "single", typeLabel: "Literasi - Pilihan Ganda",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Next holiday, Joshua and his family will go to Mount Bromo. They will go there by car. Joshua will bring his thick jacket because it will be very cold there. His father will take a lot of pictures of the beautiful sunrise.",
+            q: "Why will Joshua bring a thick jacket?",
+            options: [
+                "A. Because it will be very hot.",
+                "B. Because it will be raining.",
+                "C. Because it will be very cold.",
+                "D. Because he likes the jacket."
+            ],
+            correct: 2,
+            expl: "Alasannya tertulis jelas: <i>'...because it will be <strong>very cold</strong> there.'</i>"
+        },
+        {
+            type: "complex", typeLabel: "Literasi - Pilihan Ganda Kompleks",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Next holiday, Joshua and his family will go to Mount Bromo. They will go there by car. Joshua will bring his thick jacket because it will be very cold there. His father will take a lot of pictures of the beautiful sunrise.",
+            q: "What will they do based on the text? (Centang 2 jawaban yang benar)",
+            options: [
+                "Joshua will bring a jacket.",
+                "They will go by train.",
+                "Father will take pictures.",
+                "Mother will cook food."
+            ],
+            correct: [0, 2],
+            expl: "Informasi yang sesuai teks adalah Joshua membawa jaket dan Ayahnya akan mengambil foto."
+        },
+        {
+            type: "single", typeLabel: "Literasi - Pilihan Ganda",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Tomorrow is Sunday. Made will not go to school. He will help his mother in the morning. They will clean the house together. In the afternoon, Made will play kites with his friends in the field. He will be very happy.",
+            q: "What will Made do in the morning?",
+            options: [
+                "A. Play kites",
+                "B. Go to school",
+                "C. Clean the house with his mother",
+                "D. Sleep in the bedroom"
+            ],
+            correct: 2,
+            expl: "Teks menyebutkan di pagi hari (in the morning): <i>'He will help his mother... They will <strong>clean the house</strong> together.'</i>"
+        },
+        {
+            type: "single", typeLabel: "Literasi - Pilihan Ganda",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Tomorrow is Sunday. Made will not go to school. He will help his mother in the morning. They will clean the house together. In the afternoon, Made will play kites with his friends in the field. He will be very happy.",
+            q: "Will Made go to school tomorrow?",
+            options: [
+                "A. Yes, he will.",
+                "B. No, he will not.",
+                "C. Yes, he does.",
+                "D. No, he does not."
+            ],
+            correct: 1,
+            expl: "Kalimat kedua berbunyi: <i>'Made <strong>will not</strong> go to school.'</i> Jadi jawabannya No, he will not."
+        },
+        {
+            type: "complex", typeLabel: "Literasi - Pilihan Ganda Kompleks",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Tomorrow is Sunday. Made will not go to school. He will help his mother in the morning. They will clean the house together. In the afternoon, Made will play kites with his friends in the field. He will be very happy.",
+            q: "Which statements are TRUE based on the text? (Centang 2 pernyataan yang BENAR)",
+            options: [
+                "Made will play kites in the morning.",
+                "Tomorrow is Sunday.",
+                "Made will play kites in the field.",
+                "Made will clean the school."
+            ],
+            correct: [1, 2],
+            expl: "Pernyataan yang benar adalah Besok hari Minggu (Tomorrow is Sunday) dan Made akan bermain layang-layang di lapangan (in the field)."
+        },
+        {
+            type: "short", typeLabel: "Literasi - Isian Singkat",
+            literacy: "<strong>Read the text carefully!</strong><br><br>Tomorrow is Sunday. Made will not go to school. He will help his mother in the morning. They will clean the house together. In the afternoon, Made will play kites with his friends in the field. He will be very happy.",
+            q: "Where will Made play kites? (Ketik 1 kata tempatnya dalam bahasa Inggris)",
+            correct: ["field"],
+            expl: "Made bermain layang-layang di lapangan, bahasa Inggrisnya adalah <strong>field</strong>."
+        },
+        {
+            type: "short", typeLabel: "Literasi - Isian Singkat",
+            literacy: "<strong>Read the dialogue!</strong><br><br><strong>Aisyah:</strong> What will you do next weekend, Cici?<br><strong>Cici:</strong> I will visit my grandparents in the village.<br><strong>Aisyah:</strong> Will you go by train?<br><strong>Cici:</strong> No, I will go by bus. My father will buy the ticket tomorrow.",
+            q: "Who will Cici visit next weekend? (Ketik jawabannya dalam bahasa Inggris)",
+            correct: ["grandparents", "her grandparents"],
+            expl: "Cici berkata: <i>'I will visit my <strong>grandparents</strong>.'</i> (Kakek dan Neneknya)."
+        },
+        {
+            type: "matching", typeLabel: "Literasi - Mencocokkan",
+            literacy: "<strong>Read the dialogue!</strong><br><br><strong>Aisyah:</strong> What will you do next weekend, Cici?<br><strong>Cici:</strong> I will visit my grandparents in the village.<br><strong>Aisyah:</strong> Will you go by train?<br><strong>Cici:</strong> No, I will go by bus. My father will buy the ticket tomorrow.",
+            q: "Berdasarkan dialog, pasangkan tokoh ini dengan kegiatannya:<br><br><strong>'Father will ...'</strong>",
+            options: ["A. ask about the weekend plan.", "B. visit grandparents in the village.", "C. buy the bus ticket tomorrow."],
+            correct: 2,
+            expl: "Cici mengatakan: <i>'My <strong>father</strong> will <strong>buy the ticket</strong> tomorrow.'</i>"
+        }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+    let selectedSingleIndex = null;
+
+    const els = {
+        qCounter: document.getElementById('q-counter'),
+        qType: document.getElementById('q-type'),
+        litContainer: document.getElementById('literacy-container'),
+        qText: document.getElementById('question-text'),
+        inputArea: document.getElementById('input-area'),
+        btnCheck: document.getElementById('btn-check'),
+        btnNext: document.getElementById('btn-next'),
+        feedbackBox: document.getElementById('feedback-box'),
+        fbTitle: document.getElementById('fb-title'),
+        fbText: document.getElementById('fb-text'),
+        progressBar: document.getElementById('progress-bar')
+    };
+
+    function loadQuestion() {
+        answered = false;
+        selectedSingleIndex = null;
+        const q = quizData[currentQ];
+
+        els.qCounter.innerText = `Question ${currentQ + 1} / ${quizData.length}`;
+        els.qType.innerText = q.typeLabel;
+        els.qText.innerHTML = q.q;
+        els.progressBar.style.width = `${(currentQ / quizData.length) * 100}%`;
+
+        if (q.literacy) {
+            els.litContainer.innerHTML = `<div class="literacy-box">${q.literacy}</div>`;
+        } else {
+            els.litContainer.innerHTML = '';
+        }
+
+        els.inputArea.innerHTML = '';
+        els.feedbackBox.style.display = 'none';
+        els.btnCheck.style.display = 'block';
+        els.btnNext.style.display = 'none';
+
+        if (q.type === 'single') {
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => selectSingle(idx, btn);
+                els.inputArea.appendChild(btn);
+            });
+        } 
+        else if (q.type === 'complex') {
+            q.options.forEach((opt, idx) => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-label';
+                label.innerHTML = `<input type="checkbox" value="${idx}"> ${opt}`;
+                els.inputArea.appendChild(label);
+            });
+        }
+        else if (q.type === 'short') {
+            els.inputArea.innerHTML = `<input type="text" id="short-input" placeholder="Type your answer here..." autocomplete="off">`;
+        }
+        else if (q.type === 'matching') {
+            const select = document.createElement('select');
+            select.id = 'match-select';
+            select.innerHTML = `<option value="" disabled selected>-- Choose the correct answer --</option>`;
+            q.options.forEach((opt, idx) => {
+                select.innerHTML += `<option value="${idx}">${opt}</option>`;
+            });
+            els.inputArea.appendChild(select);
+        }
+    }
+
+    function selectSingle(idx, btn) {
+        if(answered) return;
+        selectedSingleIndex = idx;
+        const allBtns = els.inputArea.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    }
+
+    function checkAnswer() {
+        if(answered) return;
+        const q = quizData[currentQ];
+        let isCorrect = false;
+        let rightAnswerText = "";
+
+        if (q.type === 'single') {
+            if (selectedSingleIndex === null) return alert("Please select an answer!");
+            isCorrect = (selectedSingleIndex === q.correct);
+            const btns = els.inputArea.querySelectorAll('.option-btn');
+            btns.forEach(b => b.disabled = true);
+            btns[q.correct].classList.add('correct-highlight');
+            if(!isCorrect) btns[selectedSingleIndex].classList.add('wrong-highlight');
+        } 
+        else if (q.type === 'complex') {
+            const cbs = els.inputArea.querySelectorAll('input[type="checkbox"]');
+            let vals = [];
+            cbs.forEach(cb => {
+                if(cb.checked) vals.push(parseInt(cb.value));
+                cb.disabled = true;
+            });
+            if(vals.length === 0) {
+                cbs.forEach(cb => cb.disabled = false);
+                return alert("Please check at least one answer!");
+            }
+            
+            vals.sort();
+            const correctSorted = [...q.correct].sort();
+            isCorrect = (JSON.stringify(vals) === JSON.stringify(correctSorted));
+
+            const labels = els.inputArea.querySelectorAll('.checkbox-label');
+            labels.forEach((lbl, idx) => {
+                if (q.correct.includes(idx)) lbl.classList.add('correct-highlight');
+                else if (vals.includes(idx)) lbl.classList.add('wrong-highlight');
+            });
+        }
+        else if (q.type === 'short') {
+            const input = document.getElementById('short-input');
+            const val = input.value.trim().toLowerCase();
+            if(val === "") return alert("Please type your answer!");
+            input.disabled = true;
+            isCorrect = q.correct.includes(val);
+            if(!isCorrect) rightAnswerText = `<br><br>Jawaban benar: <strong>${q.correct[0]}</strong>`;
+        }
+        else if (q.type === 'matching') {
+            const select = document.getElementById('match-select');
+            const val = select.value;
+            if(val === "") return alert("Please choose an option!");
+            select.disabled = true;
+            isCorrect = (parseInt(val) === q.correct);
+            if(!isCorrect) rightAnswerText = `<br><br>Jawaban benar: <strong>${q.options[q.correct]}</strong>`;
+        }
+
+        answered = true;
+        els.feedbackBox.style.display = 'block';
+        
+        if (isCorrect) {
+            score++;
+            els.feedbackBox.className = 'feedback-box correct';
+            els.fbTitle.innerHTML = '✨ EXCELLENT! (Benar)';
+        } else {
+            els.feedbackBox.className = 'feedback-box wrong';
+            els.fbTitle.innerHTML = '❌ INCORRECT (Kurang Tepat)';
+        }
+        
+        els.fbText.innerHTML = `<strong>Pembahasan:</strong> ${q.expl} ${rightAnswerText}`;
+        els.btnCheck.style.display = 'none';
+        els.btnNext.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQ++;
+        if (currentQ < quizData.length) {
+            loadQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('header-area').style.display = 'none';
+        document.getElementById('progress-wrapper').style.display = 'none';
+        document.getElementById('quiz-area').style.display = 'none';
+        
+        const resultArea = document.getElementById('result-area');
+        resultArea.style.display = 'block';
+        
+        const finalScore = Math.round((score / quizData.length) * 100);
+        document.getElementById('final-score').innerText = finalScore;
+        
+        const msg = document.getElementById('result-message');
+        if (finalScore >= 85) msg.innerText = "Fantastic! You master English Future Activities!";
+        else if (finalScore >= 70) msg.innerText = "Good Job! Keep studying!";
+        else msg.innerText = "Don't give up! Let's practice more.";
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
